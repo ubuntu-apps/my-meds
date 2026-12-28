@@ -84,8 +84,8 @@ async function showReminder(copy: {
       if (reg) {
         await reg.showNotification(copy.title, {
           body: copy.body,
-          icon: '/my-meds/icons/meds-192.png',
-          badge: '/my-meds/icons/meds-192.png',
+          icon: `${import.meta.env.BASE_URL}icons/meds-192.png`,
+          badge: `${import.meta.env.BASE_URL}icons/meds-192.png`,
           tag: copy.title + copy.body,
         })
         return

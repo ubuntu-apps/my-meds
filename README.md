@@ -24,6 +24,7 @@ Works offline and installs to the home screen on both **iPhone (iOS/Safari)** an
 - **Snooze** — postpone a due reminder by 15 minutes.
 - **History** — every taken/skipped dose is logged by day, with adherence stats
   and a per-medication filter.
+- **About** — what the app does and doesn't do, how to install it, and a button to share it.
 - **Local & private** — all data is stored on your device (localStorage); nothing
   is sent to a server.
 
@@ -69,6 +70,21 @@ are scheduled while the app is open or running in the background. A due dose can
 | `npm run preview` | Preview the production build locally. |
 | `npm run lint` | Run ESLint. |
 | `npm run generate-icons` | Regenerate PNG icons from the SVG sources. |
+
+## Hosting
+
+The app is on AWS at `my-meds.appfront.cc`: `infra/` is a CDK stack (`MyMeds`), a private S3 bucket
+behind CloudFront, using the `*.appfront.cc` certificate.
+
+```bash
+cd infra && npm install && npx cdk deploy MyMeds   # first time only
+npm run deploy                                      # build, upload, refresh CloudFront
+```
+
+After the first deploy, add a CNAME at the DNS provider: `my-meds` → the stack's `DnsTarget` output.
+
+Pushing to `main` also publishes a copy to GitHub Pages, under `/my-meds/`. Medications are saved in the
+browser for one address, so the two copies don't share data.
 
 ## License
 

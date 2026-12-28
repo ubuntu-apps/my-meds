@@ -1,11 +1,12 @@
-import { CalendarCheck, Pill, History } from 'lucide-react'
+import { CalendarCheck, Pill, History, Info } from 'lucide-react'
 
-export type Tab = 'today' | 'meds' | 'history'
+export type Tab = 'today' | 'meds' | 'history' | 'about'
 
 const TABS: { id: Tab; label: string; Icon: typeof Pill }[] = [
   { id: 'today', label: 'Today', Icon: CalendarCheck },
   { id: 'meds', label: 'Meds', Icon: Pill },
   { id: 'history', label: 'History', Icon: History },
+  { id: 'about', label: 'About', Icon: Info },
 ]
 
 interface BottomNavProps {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Download } from 'lucide-react'
 import { Banner, BannerActionButton } from './ui/Banner'
+import { detectPlatform, isInStandaloneMode } from '../lib/platform'
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>
@@ -9,22 +10,13 @@ type BeforeInstallPromptEvent = Event & {
 
 export const INSTALL_BANNER_DISMISS_KEY = 'my-meds:install-banner-dismissed'
 
-function isIos(): boolean {
-  return /iphone|ipad|ipod/i.test(navigator.userAgent)
-}
-
-function isInStandaloneMode(): boolean {
-  const iosNavigator = navigator as Navigator & { standalone?: boolean }
-  return window.matchMedia('(display-mode: standalone)').matches || Boolean(iosNavigator.standalone)
-}
-
 export function InstallAppBanner() {
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null)
   const [dismissed, setDismissed] = useState<boolean>(
     () => localStorage.getItem(INSTALL_BANNER_DISMISS_KEY) === '1',
   )
   const [isInstalled, setIsInstalled] = useState<boolean>(() => isInStandaloneMode())
-  const ios = useMemo(() => isIos(), [])
+  const ios = useMemo(() => detectPlatform() === 'ios', [])
 
   useEffect(() => {
     const onBeforeInstallPrompt = (event: Event) => {
