@@ -24,7 +24,8 @@ Works offline and installs to the home screen on both **iPhone (iOS/Safari)** an
 - **Snooze** — postpone a due reminder by 15 minutes.
 - **History** — every taken/skipped dose is logged by day, with adherence stats
   and a per-medication filter.
-- **About** — what the app does and doesn't do, how to install it, and a button to share it.
+- **About** — what the app does and doesn't do, and how to install it.
+- **Share** — the last toolbar button: a QR code to scan, a short text message, or an email with install steps.
 - **Local & private** — all data is stored on your device (localStorage); nothing
   is sent to a server.
 

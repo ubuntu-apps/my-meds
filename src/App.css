@@ -465,13 +465,6 @@
   font-size: 0.88rem;
   font-weight: 600;
 }
-.about__card .about__note {
-  color: var(--good);
-  margin: 10px 0 0;
-}
-.about__note:empty {
-  display: none;
-}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -665,6 +658,80 @@
 }
 .modal__header h2 {
   font-size: 1.25rem;
+}
+
+/* ---------- Share sheet ---------- */
+.share {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  color: var(--text);
+}
+.share::backdrop {
+  background: none;
+}
+.share__qr {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.share__qr p {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+.share__qr .share__address {
+  margin-top: 2px;
+  color: var(--text);
+  font-weight: 600;
+  user-select: all;
+}
+.qr {
+  display: block;
+  width: min(100%, 220px, 30vh);
+  margin: 0 auto;
+  border-radius: 12px;
+}
+.share__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-align: left;
+}
+.share__option:hover {
+  border-color: var(--accent);
+}
+.share__option svg {
+  flex: none;
+  color: var(--accent);
+}
+.share__option strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.share__note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+.share__note.is-result {
+  color: var(--good);
 }
 
 .form {
