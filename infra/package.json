@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.12.2",
-    "aws-cdk": "^2.1000.0",
+    "aws-cdk": "^2.1152.0",
     "aws-cdk-lib": "^2.180.0",
     "constructs": "^10.4.2",
     "tsx": "^4.19.0",
