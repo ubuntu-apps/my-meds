@@ -11,6 +11,7 @@ import { useReminders } from './features/meds/useReminders'
 import { TodayScreen } from './features/meds/TodayScreen'
 import { MedsScreen } from './features/meds/MedsScreen'
 import { HistoryScreen } from './features/meds/HistoryScreen'
+import { AboutScreen } from './features/about/AboutScreen'
 import { MedForm } from './features/meds/MedForm'
 import type { Medication } from './features/meds/types'
 import { APP_VERSION } from './version'
@@ -133,6 +134,8 @@ export default function App() {
         )}
 
         {tab === 'history' && <HistoryScreen data={meds.data} />}
+
+        {tab === 'about' && <AboutScreen />}
 
         <p className="app__version">My Meds v{APP_VERSION}</p>
       </main>

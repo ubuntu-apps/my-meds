@@ -1,0 +1,7 @@
+{
+  "app": "npx tsx app.ts",
+  "context": {
+    "domainName": "my-meds.appfront.cc",
+    "certificateArn": "arn:aws:acm:us-east-1:742778339881:certificate/feaf9cc6-b49c-4e1d-b0de-bb57bd046639"
+  }
+}

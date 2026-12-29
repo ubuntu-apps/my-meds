@@ -5,6 +5,10 @@ node_modules/
 dist/
 dev-dist/
 
+# AWS CDK output
+infra/cdk.out/
+infra/cdk.context.json
+
 # generated PWA icons (produced by `npm run generate-icons`)
 public/icons/
 

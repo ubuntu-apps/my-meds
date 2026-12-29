@@ -3,8 +3,11 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
+// GitHub Pages serves the app from /my-meds/; my-meds.appfront.cc serves it from / (scripts/deploy-aws.mjs sets BASE_PATH).
+const base = process.env.BASE_PATH ?? '/my-meds/'
+
 export default defineConfig({
-  base: '/my-meds/',
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -22,8 +25,8 @@ export default defineConfig({
         background_color: '#042f2e',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/my-meds/',
-        scope: '/my-meds/',
+        start_url: base,
+        scope: base,
         icons: [
           {
             src: 'icons/meds-192.png',
