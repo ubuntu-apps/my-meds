@@ -1,17 +1,7 @@
-import { useState } from 'react'
 import { Share2 } from 'lucide-react'
 import { Button, ScreenHeader } from '../../components/ui'
 import { detectPlatform, INSTALL_GUIDES, isInStandaloneMode } from '../../lib/platform'
 import type { InstallGuide } from '../../lib/platform'
-import { APP_URL, shareApp } from '../../lib/shareApp'
-import type { ShareResult } from '../../lib/shareApp'
-
-const SHARE_NOTES: Record<ShareResult, string> = {
-  shared: '',
-  cancelled: '',
-  copied: 'Copied. Paste it into a message or email.',
-  unsupported: `Couldn't share from this browser. The address is ${APP_URL}`,
-}
 
 function InstallSteps({ guide }: { guide: InstallGuide }) {
   return (
@@ -26,16 +16,10 @@ function InstallSteps({ guide }: { guide: InstallGuide }) {
   )
 }
 
-export function AboutScreen() {
-  const [shareNote, setShareNote] = useState('')
+export function AboutScreen({ onShare }: { onShare: () => void }) {
   const installed = isInStandaloneMode()
   const platform = detectPlatform()
   const others = INSTALL_GUIDES.filter((g) => installed || g.platform !== platform)
-
-  const handleShare = async () => {
-    setShareNote('')
-    setShareNote(SHARE_NOTES[await shareApp()])
-  }
 
   return (
     <section className="screen about">
@@ -47,13 +31,10 @@ export function AboutScreen() {
 
       <div className="about__card">
         <h2>Share My Meds</h2>
-        <p>Send a friend the link and how to install it. Your medications are never included.</p>
-        <Button variant="primary" onClick={() => void handleShare()}>
+        <p>Send a friend the link, or let them scan a QR code. Your medications are never included.</p>
+        <Button variant="primary" onClick={onShare}>
           <Share2 size={18} aria-hidden /> Share the app
         </Button>
-        <p className="about__note" role="status">
-          {shareNote}
-        </p>
       </div>
 
       <div className="about__card">

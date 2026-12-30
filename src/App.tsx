@@ -4,6 +4,7 @@ import './App.css'
 import { BottomNav } from './components/BottomNav'
 import type { Tab } from './components/BottomNav'
 import { InstallAppBanner } from './components/InstallAppBanner'
+import { ShareSheet } from './components/ShareSheet'
 import { Banner, BannerActionButton } from './components/ui'
 import { useMeds } from './features/meds/useMeds'
 import type { MedicationInput } from './features/meds/useMeds'
@@ -22,6 +23,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('today')
   const [now, setNow] = useState(() => new Date())
   const [form, setForm] = useState<FormState>(null)
+  const [shareOpen, setShareOpen] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const [updateReady, setUpdateReady] = useState(false)
   const [applyUpdate, setApplyUpdate] = useState<((reloadPage?: boolean) => Promise<void>) | null>(null)
@@ -70,6 +72,7 @@ export default function App() {
     (permission === 'default' || permission === 'denied') &&
     meds.data.medications.some((m) => m.active)
 
+  const openShare = () => setShareOpen(true)
   const openAddForm = () => setForm({ mode: 'add' })
 
   return (
@@ -135,12 +138,14 @@ export default function App() {
 
         {tab === 'history' && <HistoryScreen data={meds.data} />}
 
-        {tab === 'about' && <AboutScreen />}
+        {tab === 'about' && <AboutScreen onShare={openShare} />}
 
         <p className="app__version">My Meds v{APP_VERSION}</p>
       </main>
 
-      <BottomNav active={tab} onChange={setTab} />
+      <BottomNav active={tab} onChange={setTab} onShare={openShare} />
+
+      {shareOpen && <ShareSheet onClose={() => setShareOpen(false)} />}
 
       {form && (
         <MedForm
